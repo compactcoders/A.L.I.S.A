@@ -15,4 +15,4 @@ numpy==1.26.4
 soundfile==0.12.1
 
 
-#extract ffmpeg and past path of bin to path folder in environment vasiables -> system variables
+#extract ffmpeg and past path of bin to path folder in environment variables -> system variables
