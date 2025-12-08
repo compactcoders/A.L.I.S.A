@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>FluentFlow Recorder</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app">
+    <!-- LEFT -->
+    <div class="panel left">
+      <h2 class="title">The Recording Studio</h2>
+
+      <div class="sentence-box" id="sentenceBox"></div>
+
+      <div class="rec-wrap">
+        <div id="recCircle" class="rec-circle">
+          <div class="inner-wave"></div>
+          <button id="recordBtn" class="record-btn">Record Now</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="retryLocal" class="ghost">Retry (same)</button>
+        <button id="nextLocal" class="primary">Next Sentence</button>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="panel right">
+      <div class="analysis">
+        <h3>Interactive Analysis</h3>
+        <div class="score" id="scoreBlock">
+          <div class="big">Your FluentFlow Score: <span id="scoreValue">—</span></div>
+          <div class="sub" id="sentenceSim">—</div>
+        </div>
+
+        <h4>Word-by-Word Phoneme Comparison</h4>
+        <div id="wordList" class="word-list">
+          <!-- dynamic rows -->
+        </div>
+
+        <div class="bottom">
+          <button id="refineBtn" class="btn ghost">Refine & Re-record ⟲</button>
+          <button id="nextBtn" class="btn cta">Next Sentence →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Pass sentences from Flask to JS safely
+  window.SENTENCES = JSON.parse('{{ sentences | tojson | safe }}');
+</script>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
